@@ -1,60 +1,47 @@
-# TharunRongalaPortfolio
+# Tharun Rongala — AI & ML Systems Portfolio
 
-A modern, responsive portfolio website showcasing Tharun Rongala's AI engineering projects, skills, and achievements.
+A high-performance, dark-themed portfolio showcasing **Tharun Rongala's** production-grade Agentic AI systems, LLMOps infrastructure, deep learning architectures, and multimodal computer vision applications.
 
-## Features
+Live at: `https://brolydas.github.io/TharunRongalaPortfolio`
 
-- **Modern UI Design**: Clean, minimalist interface with gradient effects and smooth animations
-- **Responsive**: Mobile-first design that works on all devices
-- **Dark Theme**: Eye-friendly dark color scheme optimized for readability
-- **Interactive Elements**: Typewriter effect, smooth scroll navigation, copy-to-clipboard functionality
-- **Project Showcase**: Detailed project cards with tech stacks and descriptions
-- **Skills Grid**: Organized technical skills by category
+---
 
-## Technologies Used
+## 🚀 Key Features
 
-- HTML5
-- CSS3 (Grid, Flexbox, Animations)
-- Vanilla JavaScript
-- Phosphor Icons
-- Google Fonts (Inter)
+- **Dedicated Work Layer & Filtering**: Dynamic category filtering across Agentic AI & RAG, LLMOps & Infrastructure, Computer Vision & Multimodal, and NLP & Neural Search.
+- **In-Depth Case Study Modal Engine**: Full-screen interactive case studies with architecture diagrams, engineering dilemmas, key implementations, benchmarks, and complete categorized tech stacks.
+- **Deep-Linking URL Hash Routing**: Direct sharing and deep-linking into specific case studies (e.g. `#case-study-rag_system`, `#case-study-high_perf_cnn`, `#case-study-ar_sudoku`).
+- **Interactive Code Window**: Simulated multi-agent router orchestration typewriter loop.
+- **Fast & Responsive**: Pure Vanilla JavaScript and CSS3 with 60 FPS transitions, zero bundle bloat, and full mobile optimization.
 
-## Sections
+---
 
-1. **Navigation Bar**: Fixed navbar with smooth navigation
-2. **Hero Section**: Introduction with code window animation
-3. **About**: Bio, achievements, and quick facts
-4. **Skills**: Categorized technical skills
-5. **Projects**: Featured project showcases
-6. **Contact**: Email and social media links
-7. **Footer**: Copyright information
+## 🛠️ Featured Engineering Projects
 
-## Getting Started
+| # | Project | Domain | Key Metric | Repository / Status |
+|---|---------|--------|------------|---------------------|
+| **01** | **Agentic Multi-Agent RAG System** | Agentic AI & RAG | **62% Hallucination Cut** · 0.91 Precision | Enterprise Architecture |
+| **02** | **Production LLMOps Pipeline** | LLMOps & Streaming | **99.7% Uptime** · 80% Retraining Cut | Enterprise Infrastructure |
+| **03** | **Autonomous AI Research Agent** | Autonomous Agents / MCP | **88% QA Accuracy** · <5 min Review | [Hugging Face Space](https://huggingface.co/brolydas) |
+| **04** | **Transformer-Based Semantic Retrieval** | NLP & Neural Search | **Sub-10ms** Vector Search · MNRL Loss | [GitHub Repo](https://github.com/brolydas/Transformer-Based-Semantic-Retrieval-System) |
+| **05** | **High-Performance CNN Vision System** | Medical Computer Vision / HPC | **>96% Acc** · >150 img/s · 2.5x AMP | [GitHub Repo](https://github.com/brolydas/High-Performance-CNN) |
+| **06** | **Multimodal Search Engine** | Vision-Language Models | **<10ms** Search · 512-dim Joint Space | [GitHub Repo](https://github.com/brolydas/Multimodal-Search-Engine) |
+| **07** | **Real-Time AR Sudoku Solver** *(Milestone)* | Computer Vision & AR | **99.2% Acc** · <15ms Solve · 30 FPS | [GitHub Repo](https://github.com/brolydas/AR-Sudoku-Solver) |
 
-1. Clone the repository
-2. Open `index.html` in a web browser
-3. Customize the content with your information
+---
 
-## Customization
+## 💻 Tech Stack & Frameworks
 
-- **Colors**: Update CSS variables in `style.css` (--primary-color, --secondary-color, etc.)
-- **Content**: Edit text content in `index.html`
-- **Projects**: Add/remove project cards in the projects section
-- **Social Links**: Update social media URLs in the contact section
+- **Agentic Frameworks & LLMs**: LangGraph, LangChain, LlamaIndex, OpenAI API, Anthropic Claude API, Hugging Face Transformers
+- **RAG & Vector Search**: ChromaDB, FAISS, BM25, Cross-Encoder Re-Ranking, Semantic Chunking
+- **LLMOps & Cloud**: Apache Kafka, PySpark, AWS (SageMaker, Lambda, S3), Docker, MLflow, Prometheus, Grafana, Redis
+- **Deep Learning & Computer Vision**: PyTorch, Torchvision, CUDA, EfficientNet-B0, OpenAI CLIP (ViT-B/32), OpenCV, TensorFlow/Keras, AMP (Automatic Mixed Precision)
 
-## Deployment
+---
 
-This portfolio can be hosted on GitHub Pages:
+## 📬 Contact
 
-1. Push to GitHub repository
-2. Enable GitHub Pages in repository settings
-3. Set source to `main` branch
-4. Your site will be live at `https://yourusername.github.io/TharunRongalaPortfolio`
-
-## License
-
-MIT License
-
-## Contact
-
-Email: tharunr8533@gmail.com
+- **Email**: [tharunr8533@gmail.com](mailto:tharunr8533@gmail.com)
+- **GitHub**: [github.com/brolydas](https://github.com/brolydas)
+- **Hugging Face**: [huggingface.co/brolydas](https://huggingface.co/brolydas)
+- **LinkedIn**: [linkedin.com/in/tharun-rongala](https://www.linkedin.com/in/tharun-rongala)

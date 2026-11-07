@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selected Work & AI Systems | Tharun Rongala</title>
+    <meta name="description" content="Showcase of AI and Machine Learning engineering projects by Tharun Rongala: Multi-Agent RAG Systems, Production LLMOps, High-Performance Computer Vision, and Multimodal Search.">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html#home" class="logo">Agentic<span class="gradient-text">X</span></a>
+            
+            <ul class="nav-links">
+                <li><a href="index.html#about" class="nav-link">About</a></li>
+                <li><a href="index.html#skills" class="nav-link">Skills</a></li>
+                <li><a href="work.html" class="nav-link active">Work</a></li>
+                <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+                <li><a href="resume.pdf" target="_blank" download="Tharun_Rongala_Resume.pdf" class="btn btn-outline btn-sm"><i class="ph ph-download-simple"></i> Download Resume</a></li>
+            </ul>
+
+            <div class="hamburger">
+                <i class="ph ph-list"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- DEDICATED WORK LAYER MAIN -->
+    <main style="padding-top: 130px; min-height: 80vh;">
+        <section class="projects section" id="work" style="padding-top: 0;">
+            <div class="container">
+                <div class="work-section-header">
+                    <div class="work-section-eyebrow">
+                        <span class="dot-live"></span>
+                        <span>Selected Work &amp; AI Systems (7 Projects)</span>
+                    </div>
+                    <h1 class="section-title" style="margin-bottom: 0.5rem; font-size: 2.8rem;">Engineering Work &amp; Case Studies</h1>
+                    <p class="work-section-subtitle">
+                        Deep dive into production-grade multi-agent architectures, enterprise RAG pipelines, automated LLMOps infrastructure, high-throughput computer vision, and multimodal neural search engines. Click any project or "Case Study" for in-depth system architecture diagrams and benchmarks.
+                    </p>
+                </div>
+
+                <!-- Filter Pill Bar -->
+                <div class="work-filter-bar">
+                    <button class="filter-btn active" data-filter="all">All (7)</button>
+                    <button class="filter-btn" data-filter="agentic">Agentic AI &amp; RAG (2)</button>
+                    <button class="filter-btn" data-filter="llmops">LLMOps &amp; Infra (1)</button>
+                    <button class="filter-btn" data-filter="vision">Computer Vision &amp; Multimodal (3)</button>
+                    <button class="filter-btn" data-filter="nlp">NLP &amp; Neural Search (1)</button>
+                </div>
+
+                <div class="projects-container">
+                    
+                    <!-- Project 01: Agentic Multi-Agent RAG System -->
+                    <div class="project-card" data-category="agentic">
+                        <div class="project-number">01</div>
+                        <div class="project-content">
+                            <div class="project-top-meta">
+                                <span class="project-category-tag">Agentic AI · Multi-Agent RAG</span>
+                            </div>
+                            <h2 class="project-title">
+                                <a href="#case-study-rag_system" class="open-case-study" data-case="rag_system">Agentic Multi-Agent RAG System for Enterprise Knowledge Intelligence</a>
+                            </h2>
+                            <div class="project-metrics-strip">
+                                <span class="project-metric-pill"><i class="ph ph-chart-line-down"></i> 62% Hallucination Cut</span>
+                                <span class="project-metric-pill"><i class="ph ph-target"></i> 0.91 Context Precision</span>
+                                <span class="project-metric-pill"><i class="ph ph-lightning"></i> &lt;2.0s Latency</span>
+                            </div>
+                            <ul class="project-bullets">
+                                <li>Designed and built solo over 4 weeks a LangGraph multi-agent pipeline (planner, retriever, synthesizer) with self-correcting reflection loops that cut hallucination rates by <span class="green-text">62%</span> over direct LLM prompting.</li>
+                                <li>Engineered hybrid retrieval combining ChromaDB dense vectors, BM25 lexical keyword matching, and cross-encoder re-ranking; containerized as FastAPI/Docker microservices with Redis caching.</li>
+                                <li>Benchmarked via RAGAS: achieved 0.91 context precision and 0.87 answer faithfulness across a 50GB+ heterogenous enterprise document corpus.</li>
+                            </ul>
+                            <div class="tech-stack">
+                                <span>LangGraph</span><span>LangChain</span><span>ChromaDB</span><span>OpenAI API</span><span>FastAPI</span><span>Docker</span><span>Redis</span><span>RAGAS</span>
+                            </div>
+                            <div class="project-actions">
+                                <button class="btn btn-case-study btn-sm open-case-study" data-case="rag_system">
+                                    <i class="ph ph-file-text"></i> Case Study →
+                                </button>
+                                <span class="badge-internal">
+                                    <i class="ph ph-lock-key"></i> Enterprise Architecture
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 02: Production LLMOps Pipeline -->
+                    <div class="project-card" data-category="llmops">
+                        <div class="project-number">02</div>
+                        <div class="project-content">
+                            <div class="project-top-meta">
+                                <span class="project-category-tag">LLMOps · Automated Fine-Tuning</span>
+                            </div>
+                            <h2 class="project-title">
+                                <a href="#case-study-llmops_pipeline" class="open-case-study" data-case="llmops_pipeline">Production LLMOps Pipeline with Real-Time Drift Detection and Automated Fine-Tuning</a>
+                            </h2>
+                            <div class="project-metrics-strip">
+                                <span class="project-metric-pill"><i class="ph ph-shield-check"></i> 99.7% Uptime</span>
+                                <span class="project-metric-pill"><i class="ph ph-clock-counter-clockwise"></i> 80% Retraining Overhead Cut</span>
+                                <span class="project-metric-pill"><i class="ph ph-cpu"></i> ~5h Single-GPU LoRA</span>
+                            </div>
+                            <ul class="project-bullets">
+                                <li>Built an event-driven Kafka inference pipeline computing real-time BERTScore and ROUGE semantic drift metrics against gold baselines to auto-trigger remediation workflows.</li>
+                                <li>Used PySpark streaming to process and aggregate large-scale inference logs into baseline drift datasets feeding the monitoring pipeline.</li>
+                                <li>AWS Lambda auto-triggers LoRA fine-tuning jobs on Amazon SageMaker, completing end-to-end retraining in ~5 hours on single-GPU instances; MLflow tracks runs end-to-end.</li>
+                                <li>Prometheus/Grafana telemetry monitored p95 latency and generation quality; maintained <span class="green-text">99.7%</span> uptime across 1,000+ concurrent requests over 30 days.</li>
+                            </ul>
+                            <div class="tech-stack">
+                                <span>Apache Kafka</span><span>AWS SageMaker</span><span>Docker</span><span>MLflow</span><span>Redis</span><span>Prometheus</span><span>Grafana</span><span>PySpark</span>
+                            </div>
+                            <div class="project-actions">
+                                <button class="btn btn-case-study btn-sm open-case-study" data-case="llmops_pipeline">
+                                    <i class="ph ph-file-text"></i> Case Study →
+                                </button>
+                                <span class="badge-internal">
+                                    <i class="ph ph-lock-key"></i> Enterprise Infrastructure
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 03: Autonomous AI Research Agent -->
+                    <div class="project-card" data-category="agentic">
+                        <div class="project-number">03</div>
+                        <div class="project-content">
+                            <div class="project-top-meta">
+                                <span class="project-category-tag">Autonomous Agents · MCP &amp; Literature Mining</span>
+                            </div>
+                            <h2 class="project-title">
+                                <a href="#case-study-research_agent" class="open-case-study" data-case="research_agent">Autonomous AI Research Agent with Multi-Source Knowledge Synthesis</a>
+                            </h2>
+                            <div class="project-metrics-strip">
+                                <span class="project-metric-pill"><i class="ph ph-check-circle"></i> 88% Domain QA Accuracy</span>
+                                <span class="project-metric-pill"><i class="ph ph-timer"></i> &lt;5 min Full Review</span>
+                                <span class="project-metric-pill"><i class="ph ph-users"></i> 500+ Monthly Users</span>
+                            </div>
+                            <ul class="project-bullets">
+                                <li>Built an autonomous LangGraph agent (ArXiv, PubMed, PDF parsing, web tool-calling) integrating Model Context Protocol (MCP) servers, compressing literature reviews from hours to under 5 minutes.</li>
+                                <li>Integrated LlamaIndex over an Elasticsearch cluster indexing 10,000+ scientific papers; Anthropic Claude constitutional loops enforce factual consistency before synthesis.</li>
+                                <li>Deployed on Hugging Face Spaces with Streamlit; serves 500+ monthly users and achieved <span class="green-text">88%</span> domain QA accuracy (27 points above zero-shot GPT-4).</li>
+                            </ul>
+                            <div class="tech-stack">
+                                <span>LangGraph</span><span>Anthropic Claude API</span><span>LlamaIndex</span><span>Elasticsearch</span><span>MCP</span><span>Streamlit</span><span>Hugging Face</span>
+                            </div>
+                            <div class="project-actions">
+                                <button class="btn btn-case-study btn-sm open-case-study" data-case="research_agent">
+                                    <i class="ph ph-file-text"></i> Case Study →
+                                </button>
+                                <a href="https://huggingface.co/brolydas" target="_blank" class="btn btn-outline btn-sm">
+                                    <i class="ph ph-arrow-up-right"></i> Hugging Face Space
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 04: Transformer-Based Semantic Retrieval System -->
+                    <div class="project-card" data-category="nlp">
+                        <div class="project-number">04</div>
+                        <div class="project-content">
+                            <div class="project-top-meta">
+                                <span class="project-category-tag">NLP &amp; Neural Vector Search</span>
+                            </div>
+                            <h2 class="project-title">
+                                <a href="#case-study-semantic_retrieval" class="open-case-study" data-case="semantic_retrieval">Transformer-Based Semantic Retrieval System with Bi-Encoders &amp; FAISS</a>
+                            </h2>
+                            <div class="project-metrics-strip">
+                                <span class="project-metric-pill"><i class="ph ph-lightning"></i> Sub-10ms Retrieval</span>
+                                <span class="project-metric-pill"><i class="ph ph-arrows-split"></i> 768-dim Bi-Encoder</span>
+                                <span class="project-metric-pill"><i class="ph ph-chart-bar"></i> High Recall@K &amp; MRR</span>
+                            </div>
+                            <ul class="project-bullets">
+                                <li>Engineered a deep neural semantic retrieval pipeline overcoming lexical keyword mismatch by projecting text into a dense vector space using fine-tuned Sentence Transformers.</li>
+                                <li>Fine-tuned a Bi-Encoder based on <code>distilbert-base-nli-mean-tokens</code> on Quora Question Pairs (QQP) via Multiple Negatives Ranking Loss (MNRL) and in-batch contrastive negative sampling.</li>
+                                <li>Integrated FAISS (Facebook AI Similarity Search) with L2 normalization for Inner Product cosine similarity, delivering scalable vector search with O(log N) retrieval latency and Gradio UI.</li>
+                            </ul>
+                            <div class="tech-stack">
+                                <span>PyTorch</span><span>Sentence-Transformers</span><span>FAISS</span><span>Hugging Face</span><span>Gradio</span><span>Python</span>
+                            </div>
+                            <div class="project-actions">
+                                <button class="btn btn-case-study btn-sm open-case-study" data-case="semantic_retrieval">
+                                    <i class="ph ph-file-text"></i> Case Study →
+                                </button>
+                                <a href="https://github.com/brolydas/Transformer-Based-Semantic-Retrieval-System" target="_blank" class="btn btn-secondary btn-sm">
+                                    <i class="ph ph-github-logo"></i> GitHub Repo ↗
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 05: High-Performance CNN Vision System -->
+                    <div class="project-card" data-category="vision">
+                        <div class="project-number">05</div>
+                        <div class="project-content">
+                            <div class="project-top-meta">
+                                <span class="project-category-tag">Computer Vision · HPC &amp; Medical AI</span>
+                            </div>
+                            <h2 class="project-title">
+                                <a href="#case-study-high_perf_cnn" class="open-case-study" data-case="high_perf_cnn">High-Performance CNN Vision System for Medical Histopathology Diagnosis</a>
+                            </h2>
+                            <div class="project-metrics-strip">
+                                <span class="project-metric-pill"><i class="ph ph-check-circle"></i> &gt;96% Validation Acc</span>
+                                <span class="project-metric-pill"><i class="ph ph-gauge"></i> &gt;150 img/s GPU Throughput</span>
+                                <span class="project-metric-pill"><i class="ph ph-lightning"></i> 2.5x AMP Acceleration</span>
+                            </div>
+                            <ul class="project-bullets">
+                                <li>Architected an accelerated deep learning computer vision pipeline classifying lung and colon cancer histopathology images across 5 distinct classes with high diagnostic precision.</li>
+                                <li>Implemented Automatic Mixed Precision (AMP) via <code>torch.cuda.amp.GradScaler</code>, reducing GPU VRAM consumption by ~40% and accelerating training speed by 2.5x without precision loss.</li>
+                                <li>Engineered an asynchronous non-blocking data prefetching pipeline (pin-memory, multi-worker dataloaders) and transfer learning on EfficientNet-B0 with label smoothing cross-entropy.</li>
+                            </ul>
+                            <div class="tech-stack">
+                                <span>PyTorch</span><span>Torchvision</span><span>CUDA</span><span>EfficientNet-B0</span><span>AMP FP16</span><span>Python</span>
+                            </div>
+                            <div class="project-actions">
+                                <button class="btn btn-case-study btn-sm open-case-study" data-case="high_perf_cnn">
+                                    <i class="ph ph-file-text"></i> Case Study →
+                                </button>
+                                <a href="https://github.com/brolydas/High-Performance-CNN" target="_blank" class="btn btn-secondary btn-sm">
+                                    <i class="ph ph-github-logo"></i> GitHub Repo ↗
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 06: Multimodal Search Engine -->
+                    <div class="project-card" data-category="vision">
+                        <div class="project-number">06</div>
+                        <div class="project-content">
+                            <div class="project-top-meta">
+                                <span class="project-category-tag">Multimodal AI · Vision-Language Models</span>
+                            </div>
+                            <h2 class="project-title">
+                                <a href="#case-study-multimodal_search" class="open-case-study" data-case="multimodal_search">Multimodal Search Engine with OpenAI CLIP &amp; FAISS</a>
+                            </h2>
+                            <div class="project-metrics-strip">
+                                <span class="project-metric-pill"><i class="ph ph-lightning"></i> &lt;10ms Search Latency</span>
+                                <span class="project-metric-pill"><i class="ph ph-arrows-split"></i> 512-dim Joint Space</span>
+                                <span class="project-metric-pill"><i class="ph ph-trend-down"></i> 40% Latency Reduction</span>
+                            </div>
+                            <ul class="project-bullets">
+                                <li>Bridged natural language queries and visual imagery by implementing a cross-modal search engine using OpenAI's CLIP (Contrastive Language-Image Pre-training, ViT-B/32).</li>
+                                <li>Embedded 5,000+ MS-COCO benchmark images into a unified 512-dimensional embedding space, applying L2 normalization to convert Inner Product search into exact Cosine Similarity.</li>
+                                <li>Optimized GPU-accelerated FAISS vector indexing (IndexFlatIP and IndexIVFFlat) to cut search latency by over 40% (sub-10ms query times) and built an interactive Streamlit UI.</li>
+                            </ul>
+                            <div class="tech-stack">
+                                <span>OpenAI CLIP</span><span>PyTorch</span><span>FAISS</span><span>Streamlit</span><span>MS-COCO</span><span>Python 3.12</span>
+                            </div>
+                            <div class="project-actions">
+                                <button class="btn btn-case-study btn-sm open-case-study" data-case="multimodal_search">
+                                    <i class="ph ph-file-text"></i> Case Study →
+                                </button>
+                                <a href="https://github.com/brolydas/Multimodal-Search-Engine" target="_blank" class="btn btn-secondary btn-sm">
+                                    <i class="ph ph-github-logo"></i> GitHub Repo ↗
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 07: AR Sudoku Solver (Milestone Project) -->
+                    <div class="project-card" data-category="vision">
+                        <div class="project-number">07</div>
+                        <div class="project-content">
+                            <div class="project-top-meta">
+                                <span class="project-category-tag">Computer Vision · Augmented Reality</span>
+                                <span class="milestone-badge"><i class="ph ph-star"></i> First Project Milestone</span>
+                            </div>
+                            <h2 class="project-title">
+                                <a href="#case-study-ar_sudoku" class="open-case-study" data-case="ar_sudoku">Real-Time AR Sudoku Solver with OpenCV, Custom CNN &amp; Augmented Reality</a>
+                            </h2>
+                            <div class="project-metrics-strip">
+                                <span class="project-metric-pill"><i class="ph ph-check-circle"></i> 99.2% CNN Accuracy</span>
+                                <span class="project-metric-pill"><i class="ph ph-lightning"></i> &lt;15ms Solve Time</span>
+                                <span class="project-metric-pill"><i class="ph ph-video-camera"></i> 30 FPS Camera Pipeline</span>
+                            </div>
+                            <ul class="project-bullets">
+                                <li>Tharun's foundational AI project: an end-to-end augmented reality web application that detects paper Sudoku puzzles from live video, solves them, and re-projects numbers in 3D perspective.</li>
+                                <li>Engineered an OpenCV vision pipeline featuring adaptive thresholding, contour extraction, and four-point perspective homography warping to extract and slice grid cells dynamically.</li>
+                                <li>Trained a custom Convolutional Neural Network (CNN) on MNIST with data augmentation to recognize digits, combined with a recursive backtracking constraint solver executing in milliseconds.</li>
+                                <li>Built a Flask web application with animated camera scanning overlays, streaming frames and projecting the calculated solution back onto the user's camera feed in real time.</li>
+                            </ul>
+                            <div class="tech-stack">
+                                <span>OpenCV</span><span>TensorFlow / Keras</span><span>Python</span><span>Flask</span><span>NumPy</span><span>HTML5 Canvas</span><span>JavaScript</span>
+                            </div>
+                            <div class="project-actions">
+                                <button class="btn btn-case-study btn-sm open-case-study" data-case="ar_sudoku">
+                                    <i class="ph ph-file-text"></i> Case Study →
+                                </button>
+                                <a href="https://github.com/brolydas/AR-Sudoku-Solver" target="_blank" class="btn btn-secondary btn-sm">
+                                    <i class="ph ph-github-logo"></i> GitHub Repo ↗
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- CASE STUDY FULL-SCREEN MODAL -->
+    <div class="case-study-modal" id="caseStudyModal" role="dialog" aria-modal="true" aria-label="Project Case Study Detailed View">
+        <div class="modal-container">
+            <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close Case Study">✕</button>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>AgenticX &middot; Tharun Rongala &middot; Built with ❤️ and Python &middot; &copy; 2026</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
