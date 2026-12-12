@@ -10,17 +10,11 @@ toggle.onclick = () => {
     : "Close project map";
   if (ready || mapPanel.hidden) return;
   ready = true;
-  const lib = document.createElement("script");
-  lib.src = "three.min.js";
-  lib.onload = () => {
-    try {
-      startMap();
-    } catch {
-      fallback();
-    }
-  };
-  lib.onerror = fallback;
-  document.head.append(lib);
+  try {
+    startMap();
+  } catch {
+    fallback();
+  }
 };
 function fallback() {
   mapPanel.hidden = true;
@@ -76,7 +70,7 @@ function startMap() {
     $("#map p").textContent = summaries[index];
     $("#map a").href = "#case-study-" + projects[index].id;
     nodes.forEach((n, j) =>
-      n.material.color.set(j === index ? 0xff602a : 0xeaf0f2),
+      n.material.color.set(j === index ? 0xffce88 : 0xeaf0f2),
     );
     const target = (-index * Math.PI * 2) / 7;
     const delta = target - globe.rotation.y;

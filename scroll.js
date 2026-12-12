@@ -26,9 +26,7 @@ gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
     last = -1,
     frame;
   const rows = [...document.querySelectorAll("#list a")];
-  const headings = [
-    ...document.querySelectorAll("#work h2,#game h2,#contact h2"),
-  ];
+  const headings = [...document.querySelectorAll("#work h2,#game h2")];
   const clamp = (x) => Math.min(1, Math.max(0, x));
   function mosaic(progress) {
     const stage = Math.round(progress * 55);
@@ -38,10 +36,10 @@ gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
     for (let i = 0; i < cols; i++) {
       const noise = Math.abs(Math.sin(i * 351.13) * 953.6) % 1;
       const count = Math.floor(progress * (2 + noise * 6));
-      ink.fillStyle = "#101a21";
+      ink.fillStyle = "#050c1e";
       ink.fillRect(i * unit, pixels.height - count * unit, unit, count * unit);
       if (noise > 0.68 && count > 1) {
-        ink.fillStyle = noise > 0.93 ? "#ff602a" : "#101a21";
+        ink.fillStyle = noise > 0.93 ? "#ffce88" : "#050c1e";
         ink.fillRect(i * unit, pixels.height - (count + 2) * unit, unit, unit);
       }
     }
@@ -111,33 +109,6 @@ gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
   const cards = [...document.querySelectorAll(".discipline")];
   cards.forEach((card, i) => {
     card.style.setProperty("--i", i);
-    const lines = Array.from({ length: 14 }, (_, j) => {
-      const t = j * 5;
-      return [
-        '<ellipse cx="100" cy="100" rx="92" ry="31" transform="rotate(' +
-          j * 13 +
-          ' 100 100)"/>',
-        '<circle cx="' + (70 + j * 4) + '" cy="100" r="' + (85 - t) + '"/>',
-        '<rect x="38" y="38" width="124" height="124" transform="rotate(' +
-          t +
-          ' 100 100)"/>',
-        '<path d="M15 ' +
-          (50 + t) +
-          " L100 " +
-          (8 + t) +
-          " L185 " +
-          (50 + t) +
-          " L100 " +
-          (92 + t) +
-          'Z"/>',
-      ][i];
-    }).join("");
-    card.insertAdjacentHTML(
-      "beforeend",
-      '<svg viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2">' +
-        lines +
-        "</svg>",
-    );
   });
   gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
     let raf;

@@ -6,6 +6,9 @@
   />
   <title>Tharun Rongala — AI & Machine Learning</title>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="realm.css" />
+  <link rel="preload" as="image" href="pass.webp" />
+  <link rel="stylesheet" href="pass.css" />
   <header>
     <a href="#home" aria-label="Tharun Rongala home"
       ><svg width="49" height="33" viewBox="0 0 49 33" fill="currentColor">
@@ -19,34 +22,92 @@
       ><a href="#contact">Contact</a>
     </nav>
     <button id="hamb" class="glass" aria-expanded="false">Menu</button>
-    <a class="glass" href="resume.pdf" download>Résumé ↓</a>
+    <a class="glass" href="resume.pdf" download>Résumé</a>
   </header>
   <main>
     <section id="home">
-      <h1>Tharun Rongala</h1>
-      <div class="intro">
-        AI & Machine Learning Engineer
-        <p>
-          I build search systems, research agents and computer vision tools.
-        </p>
-      </div>
-      <div id="sun"></div>
-      <canvas id="land"></canvas>
-      <button id="knight" aria-label="Move the knight to the next project">
-        <canvas width="356" height="520" id="sprite"></canvas>
-      </button>
-      <div class="bottom">
-        <a href="#about">Start the journey ↓</a>
-        <div class="glass dock">
-          <button id="prev" aria-label="Previous project">‹</button
-          ><button id="play">Play through work</button
-          ><button id="next" aria-label="Next project">›</button>
+      <div id="world" data-light="sunset">
+        <div id="distance">
+          <img id="land" src="pass.webp" alt="" fetchpriority="high" />
+          <canvas id="road" aria-hidden="true"></canvas>
         </div>
-        <button id="sound" aria-pressed="false">
-          <svg width="24" height="20" stroke="currentColor" stroke-width="2">
-            <path d="M2 8v5m5-10v14m5-11v9m5-14v18m5-12v6" />
+        <canvas id="air" aria-hidden="true"></canvas>
+        <button id="knight" aria-label="Ride to the next project">
+          <canvas id="sprite" aria-hidden="true"></canvas>
+        </button>
+      </div>
+      <div class="identity">
+        <h1>Tharun<br />Rongala</h1>
+        <div class="intro">AI &amp; Machine Learning Engineer</div>
+        <div class="glass dock">
+          <button id="prev" aria-label="Previous project">‹</button>
+          <button id="play">
+            <svg
+              width="15"
+              height="16"
+              viewBox="0 0 15 16"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M2 2L13 8L2 14Z"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linejoin="round"
+              /></svg
+            >Explore my work
+          </button>
+          <button id="next" aria-label="Next project">›</button>
+        </div>
+      </div>
+      <div class="ride-controls">
+        <label class="glass climate">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            fill="none"
+            stroke-width="1.6"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="5" />
+            <path
+              d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"
+            />
           </svg>
-          <span>Sound off</span>
+          <select id="light" aria-label="Time of day and weather">
+            <option>Sunrise</option>
+            <option>Noon</option>
+            <option selected>Sunset</option>
+            <option>Night</option>
+            <option>Rain</option>
+            <option>Storm</option>
+            <option>Snow</option>
+          </select></label
+        >
+        <button class="glass" id="ride">
+          <svg
+            width="14"
+            height="16"
+            viewBox="0 0 14 16"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M2 2h3v12H2zm7 0h3v12H9z" /></svg
+          ><span>Pause ride</span>
+        </button>
+        <button id="sound" class="glass" aria-pressed="false">
+          <svg
+            width="20"
+            height="20"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M2 8v5m4-10v14m4-11v9m4-14v18m4-12v6" /></svg
+          ><span>Sound off</span>
         </button>
       </div>
       <audio preload="none" loop src="ambience.mp3"></audio>
@@ -118,7 +179,7 @@
     <section id="game">
       <h2>Interactive mode</h2>
       <p>
-        Guide the knight across the ridge. Use the arrow keys or tap the
+        Guide the knight through the grove. Use the arrow keys or tap the
         landscape to collect each project.
       </p>
       <div id="ridge" tabindex="0" role="group" aria-label="Knight trail">
@@ -146,11 +207,55 @@
         </div>
       </div>
     </section>
-    <section id="contact">
-      <h2>Contact</h2>
+    <section id="contact" aria-labelledby="contact-title">
+      <button id="bench" aria-label="Replay A Sleeping Knight" type="button">
+        <img
+          src="cavern.webp"
+          decoding="async"
+          alt=""
+          width="1536"
+          height="1024"
+        />
+        <canvas
+          id="rest"
+          width="2304"
+          height="1536"
+          aria-hidden="true"
+        ></canvas>
+      </button>
+      <h2 id="contact-title">Contact</h2>
       <p>I’m looking for AI and machine learning engineering roles.</p>
       <a href="mailto:tharunr8533@gmail.com">tharunr8533@gmail.com</a
       ><button id="copy" class="glass">Copy email</button>
+      <div
+        class="storybar"
+        aria-label="A Sleeping Knight animation"
+        role="group"
+      >
+        <button id="storyPlay" aria-label="Pause animation"></button>
+        <input
+          id="storyTime"
+          aria-label="Animation position"
+          type="range"
+          min="0"
+          max="33"
+          step="0.05"
+          value="0"
+        />
+        <span id="storyClock">0:00 / 0:33</span>
+        <button id="storyReplay" aria-label="Replay animation">
+          <svg
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+          >
+            <path d="M4 11a8 8 0 1 1 2 7M4 4v7h7" />
+          </svg>
+        </button>
+      </div>
       <footer>
         <strong>© Tharun Rongala</strong>
         <nav>
@@ -172,6 +277,10 @@
   <script src="gsap.min.js"></script>
   <script src="motion.js"></script>
   <script src="projects.js"></script>
+  <script src="knight.js"></script>
+  <script src="three.min.js"></script>
+  <script src="weather.js"></script>
+  <script src="rider.js"></script>
   <script src="scene.js"></script>
   <script src="script.js"></script>
   <script src="map.js"></script>
@@ -179,4 +288,7 @@
   <script src="choreography.js"></script>
   <script src="lenis.min.js"></script>
   <script src="scroll.js"></script>
+  <script src="visitors.js"></script>
+  <script src="bench.js"></script>
+  <script src="companions.js"></script>
 </html>

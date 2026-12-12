@@ -14,16 +14,20 @@ const turn = $("#turn canvas"),
   ridge = $("#ridge"),
   vista = $("#vista"),
   pen = vista.getContext("2d");
-function drawPose(canvas, n) {
-  if (!sheet.naturalWidth) return;
-  const c = canvas.getContext("2d");
-  c.clearRect(0, 0, 345, 510);
-  c.drawImage(sheet, [32, 373, 718, 1085][n], 35, 345, 510, 0, 0, 345, 510);
-}
+
+const spinKnight = knightCanvas(turn),
+  runKnight = knightCanvas(runner);
 let angle = 0;
+function spin() {
+  spinKnight(0, {
+    side: angle % 2 === 1,
+    back: angle === 2,
+    left: angle === 3,
+  });
+}
 $("#turn").onclick = () => {
   angle = (angle + 1) % 4;
-  drawPose(turn, angle);
+  spin();
 };
 let station = -1;
 const found = new Set(),
@@ -32,13 +36,11 @@ const position = (i) => 10 + (i * 80) / 6;
 function landscape() {
   const w = (vista.width = ridge.clientWidth * 2),
     h = (vista.height = ridge.clientHeight * 2);
-  pen.drawImage(land, 0, 0, w, h);
-  pen.fillStyle = "#101a21";
-  pen.fillRect(0, h * 0.77, w, h * 0.23);
+  pen.clearRect(0, 0, w, h);
   for (let i = 0; i < 7; i++) {
     pen.save();
-    pen.translate((position(i) * w) / 100, h * 0.55);
-    pen.fillStyle = found.has(i) ? "#172833" : "#ff602a";
+    pen.translate((position(i) * w) / 100, h * 0.34);
+    pen.fillStyle = found.has(i) ? "#172833" : "#ffc068";
     pen.rotate(Math.PI / 4);
     pen.strokeStyle = "white";
     pen.lineWidth = 3;
@@ -48,17 +50,16 @@ function landscape() {
   }
 }
 function initTrail() {
-  drawPose(turn, angle);
-  drawPose(runner, 1);
+  spin();
+  runKnight(0, { side: true });
   landscape();
 }
-sheet.addEventListener("load", initTrail);
 document.fonts.ready.then(initTrail);
 new ResizeObserver(landscape).observe(ridge);
 window.addEventListener("resize", landscape);
 function travel(i) {
   const dest = Math.min(6, Math.max(0, i)),
-    left = dest < station;
+    left = (position(dest) * ridge.clientWidth) / 100 < runner.offsetLeft;
   station = dest;
   found.add(dest);
   $("#list").children[dest].classList.add("found");
@@ -67,19 +68,30 @@ function travel(i) {
   action.textContent = names[dest];
   $("#west").disabled = dest === 0;
   $("#east").disabled = dest === 6;
-  runner.style.transform = "translateX(-50%) scaleX(" + (left ? -1 : 1) + ")";
-  if (!reduced.matches && sheet.naturalWidth) {
-    const c = runner.getContext("2d");
-    c.clearRect(0, 0, 345, 510);
-    c.drawImage(sheet, 358, 590, 345, 430, 0, 80, 345, 430);
-  } else drawPose(runner, 2);
+
+  const distance = Math.abs(
+    (position(dest) / 100) * ridge.clientWidth - runner.offsetLeft,
+  );
+  const steps = Math.max(
+    2,
+    Math.round((distance * 285) / runner.clientHeight / 66),
+  );
   gsap.to(runner, {
     left: position(dest) + "%",
-    duration: reduced.matches ? 0 : 0.4,
-    ease: "power2.out",
+    duration: reduced.matches ? 0 : Math.min(2.4, steps * 0.16),
+    ease: "none",
     overwrite: true,
-    onComplete: () => {
-      drawPose(runner, 1);
+    onUpdate() {
+      const p = this.progress();
+      runKnight(p, {
+        left,
+        side: true,
+        walk: Math.min(1, (1 - p) * 10),
+        phase: p * Math.PI * steps,
+      });
+    },
+    onComplete() {
+      runKnight(0);
       runner.dispatchEvent(new Event("arrival"));
     },
   });

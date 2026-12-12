@@ -19,8 +19,7 @@ const summaries = [
 const $ = (s) => document.querySelector(s),
   modal = $("dialog"),
   play = $("#play");
-let current = -1,
-  running = false;
+let current = -1;
 $("#list").innerHTML = projects
   .map(
     (p, i) =>
@@ -73,34 +72,16 @@ function step(d) {
 $("#back").onclick = () => step(-1);
 $("#forward").onclick = () => step(1);
 function move(dir) {
-  if (running) return;
   current = current < 0 ? (dir > 0 ? 0 : 6) : (current + dir + 7) % 7;
   play.textContent = names[current];
-  if (reduced.matches) return;
-  running = true;
-  sprite.style.transform = dir < 0 ? "scaleX(-1)" : "";
-  const knight = $("#knight");
-  gsap
-    .timeline({
-      onComplete() {
-        pose(1);
-        running = false;
-      },
-    })
-    .call(() => pose(4))
-    .to(knight, { x: dir * 14, duration: 0.09 })
-    .call(() => pose(5))
-    .to(knight, { x: dir * 47, duration: 0.13 })
-    .call(() => pose(6))
-    .to(knight, { x: dir * 65, duration: 0.09 })
-    .call(() => pose(1))
-    .to(knight, { x: 0, duration: 0.35, ease: "power2.out" });
+  steerProject(dir);
 }
 $("#knight").onclick = $("#next").onclick = () => move(1);
 $("#prev").onclick = () => move(-1);
 play.onclick = () =>
   (location.hash = "case-study-" + projects[Math.max(current, 0)].id);
 document.addEventListener("keydown", (e) => {
+  if (e.target.matches("input,select,textarea")) return;
   if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
   const dir = e.key === "ArrowRight" ? 1 : -1;
   if (modal.open) step(dir);

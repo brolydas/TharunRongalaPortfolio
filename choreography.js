@@ -1,60 +1,5 @@
 (() => {
-  const sky = document.createElement("canvas");
-  sky.id = "flock";
-  sky.setAttribute("aria-hidden", "true");
-  land.after(sky);
-  const ink = sky.getContext("2d");
-  let frame,
-    visible = false,
-    last = 0;
-  function flight(t) {
-    const w = sky.width,
-      h = sky.height;
-    ink.clearRect(0, 0, w, h);
-    ink.strokeStyle = "#263845";
-    ink.lineWidth = 2;
-    for (let i = 0; i < 9; i++) {
-      const x = w * (0.48 + 0.42 * Math.sin(i * 13.9 + t * 0.00009)),
-        y = h * (0.52 + 0.32 * Math.cos(i * 3.6 + t * 0.00043));
-      const size = 6 + ((i * 7) % 11),
-        lift = size * (0.38 + 0.51 * Math.sin(t * 0.004 + i * 2));
-      ink.beginPath();
-      ink.moveTo(x - size, y - lift);
-      ink.quadraticCurveTo(x - size * 0.35, y - lift * 0.8, x, y + 2);
-      ink.quadraticCurveTo(x + size * 0.35, y - lift, x + size, y - lift - 2);
-      ink.stroke();
-    }
-  }
-  function tick(t) {
-    if (t - last > 33) {
-      flight(t);
-      last = t;
-    }
-    frame = requestAnimationFrame(tick);
-  }
-  function update() {
-    cancelAnimationFrame(frame);
-    flight(0);
-    if (visible && !reduced.matches && !document.hidden)
-      frame = requestAnimationFrame(tick);
-  }
-  new ResizeObserver(() => {
-    sky.width = sky.clientWidth * 2;
-    sky.height = sky.clientHeight * 2;
-    flight(0);
-  }).observe(sky);
-  new IntersectionObserver(([e]) => {
-    visible = e.isIntersecting;
-    update();
-  }).observe(hero);
-  document.addEventListener("visibilitychange", update);
-  reduced.addEventListener("change", update);
   gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
-    gsap.from("#sun", {
-      clipPath: "inset(100% 0 0)",
-      duration: 1.15,
-      ease: "power3.inOut",
-    });
     gsap.from(".dock", {
       y: 70,
       duration: 0.8,
@@ -81,23 +26,7 @@
     document
       .querySelectorAll("main section h2,#contact>a")
       .forEach((n) => observer.observe(n));
-    function depth() {
-      const p = Math.min(
-        1,
-        Math.max(0, window.scrollY / hero.clientHeight),
-      );
-      title.style.translate = "0 " + p * 95 + "px";
-      $(".intro").style.translate = title.style.translate;
-      $("#sun").style.translate = "0 " + p * 62 + "px";
-    }
-    window.addEventListener("scroll", depth, { passive: true });
-    depth();
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", depth);
-      title.style.translate = $("#sun").style.translate = "";
-      $(".intro").style.translate = "";
-    };
+    return () => observer.disconnect();
   });
   runner.addEventListener("arrival", () => {
     if (reduced.matches) return;
