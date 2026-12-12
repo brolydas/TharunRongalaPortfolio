@@ -76,7 +76,7 @@ function startMap() {
     $("#map p").textContent = summaries[index];
     $("#map a").href = "#case-study-" + projects[index].id;
     nodes.forEach((n, j) =>
-      n.material.color.set(j === index ? 0xff602a : 0xeaf0f2),
+      n.material.color.set(j === index ? 0xffce88 : 0xeaf0f2),
     );
     const target = (-index * Math.PI * 2) / 7;
     const delta = target - globe.rotation.y;

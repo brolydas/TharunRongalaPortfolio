@@ -6,6 +6,7 @@
   />
   <title>Tharun Rongala — AI & Machine Learning</title>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="realm.css" />
   <header>
     <a href="#home" aria-label="Tharun Rongala home"
       ><svg width="49" height="33" viewBox="0 0 49 33" fill="currentColor">
@@ -24,14 +25,9 @@
   <main>
     <section id="home">
       <h1>Tharun Rongala</h1>
-      <div class="intro">
-        AI & Machine Learning Engineer
-        <p>
-          I build search systems, research agents and computer vision tools.
-        </p>
-      </div>
-      <div id="sun"></div>
-      <canvas id="land"></canvas>
+      <div class="intro">AI &amp; Machine Learning Engineer</div>
+
+      <img id="land" fetchpriority="high" src="city.webp" alt="" />
       <button id="knight" aria-label="Move the knight to the next project">
         <canvas width="356" height="520" id="sprite"></canvas>
       </button>
@@ -118,7 +114,7 @@
     <section id="game">
       <h2>Interactive mode</h2>
       <p>
-        Guide the knight across the ridge. Use the arrow keys or tap the
+        Guide the knight through the grove. Use the arrow keys or tap the
         landscape to collect each project.
       </p>
       <div id="ridge" tabindex="0" role="group" aria-label="Knight trail">
@@ -191,6 +187,7 @@
   <script src="gsap.min.js"></script>
   <script src="motion.js"></script>
   <script src="projects.js"></script>
+  <script src="knight.js"></script>
   <script src="scene.js"></script>
   <script src="script.js"></script>
   <script src="map.js"></script>
@@ -199,4 +196,5 @@
   <script src="lenis.min.js"></script>
   <script src="scroll.js"></script>
   <script src="bench.js"></script>
+  <script src="companions.js"></script>
 </html>

@@ -78,23 +78,31 @@ function move(dir) {
   play.textContent = names[current];
   if (reduced.matches) return;
   running = true;
-  sprite.style.transform = dir < 0 ? "scaleX(-1)" : "";
-  const knight = $("#knight");
-  gsap
-    .timeline({
-      onComplete() {
-        pose(1);
-        running = false;
-      },
-    })
-    .call(() => pose(4))
-    .to(knight, { x: dir * 14, duration: 0.09 })
-    .call(() => pose(5))
-    .to(knight, { x: dir * 47, duration: 0.13 })
-    .call(() => pose(6))
-    .to(knight, { x: dir * 65, duration: 0.09 })
-    .call(() => pose(1))
-    .to(knight, { x: 0, duration: 0.35, ease: "power2.out" });
+
+  const motion = { progress: 0 };
+  const stride = Math.min(innerWidth * 0.105, sprite.clientHeight * 0.38);
+  gsap.to(motion, {
+    progress: 1,
+    duration: 0.79,
+    ease: "none",
+    onUpdate() {
+      const progress = motion.progress,
+        back = progress > 0.5;
+      const offset = Math.sin(progress * Math.PI);
+      $("#knight").style.translate = dir * stride * offset + "px";
+      heroState = {
+        side: true,
+        left: back ? dir === 1 : dir === -1,
+        walk: Math.abs(Math.cos(progress * Math.PI)),
+        phase: (back ? 4 - 2 * offset : 2 * offset) * Math.PI,
+      };
+    },
+    onComplete() {
+      heroState = null;
+      running = false;
+      $("#knight").style.translate = "";
+    },
+  });
 }
 $("#knight").onclick = $("#next").onclick = () => move(1);
 $("#prev").onclick = () => move(-1);
