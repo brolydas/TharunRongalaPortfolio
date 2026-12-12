@@ -830,3 +830,172 @@ main {
   top: auto;
   align-self: start;
 }
+
+/* The artwork and actor share the same aspect ratio so the seat never drifts. */
+#contact {
+  --night: #0d101f;
+  --scene-width: min(69vw, 113svh);
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  background: var(--night);
+  color: #f3f4fc;
+  min-height: clamp(620px, 100svh, 89vw);
+  padding: 7vw 5vw calc(100px + 6vw);
+}
+#contact > h2 {
+  font-size: min(10.8vw, 20vh);
+  margin: 0 0 1.5vw;
+}
+#contact > p {
+  color: #ced2e2;
+  max-width: 32ch;
+  font-size: clamp(16px, 1.4vw, 24px);
+  margin: 0;
+}
+#contact > a {
+  font-size: clamp(26px, 3.8vw, 84px);
+  margin: 2.2vw 0;
+  text-transform: none;
+}
+#copy {
+  min-width: 140px;
+}
+#bench {
+  position: absolute;
+  z-index: -1;
+  width: var(--scene-width);
+  aspect-ratio: 560 / 701;
+  left: 74%;
+  top: 61%;
+  transform: translate(-50%, -71%);
+  opacity: 1;
+  mask-image:
+    linear-gradient(to right, transparent, #000 33%, #000 95%, transparent),
+    linear-gradient(transparent, #000 12%, #000 77%, transparent 97%);
+  mask-composite: intersect;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+#bench:focus-visible {
+  outline: none;
+}
+#bench:focus-visible::after {
+  content: "";
+  position: absolute;
+  left: 34%;
+  top: 48%;
+  width: 30%;
+  height: 25%;
+  border: 2px solid white;
+  border-radius: 12px;
+}
+#bench img,
+#rest {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#contact footer {
+  left: 5%;
+  right: 5%;
+  bottom: 0;
+  position: absolute;
+  align-items: center;
+  margin: 0;
+  padding: clamp(24px, 4.5vh, 64px) 0;
+  background: none;
+  border-color: #a5b6d44a;
+  color: #e6ecf6;
+}
+#contact footer a {
+  padding-block: 10px;
+}
+#contact footer strong {
+  font-weight: 600;
+}
+@media (min-width: 801px) and (max-aspect-ratio: 6/5) {
+  #contact {
+    min-height: 82vw;
+  }
+  #bench {
+    top: 58%;
+  }
+}
+@media (max-width: 800px) {
+  #contact {
+    --scene-width: min(118vw, 730px);
+    padding: 54px 6vw 0;
+    min-height: 0;
+    justify-content: flex-start;
+  }
+  #contact > h2 {
+    font-size: clamp(64px, 17vw, 108px);
+    margin: 0 0 15px;
+  }
+  #contact > p {
+    font-size: 16px;
+    max-width: 30ch;
+  }
+  #contact > a {
+    font-size: min(8vw, 50px);
+    margin: 20px 0;
+  }
+  #copy {
+    min-width: 125px;
+  }
+  #bench {
+    position: relative;
+    order: 1;
+    left: 50%;
+    top: auto;
+    transform: translateX(-50%);
+    margin-top: calc(var(--scene-width) * -0.39);
+    margin-bottom: calc(var(--scene-width) * -0.18);
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 15%,
+      #000 48%,
+      #000 76%,
+      transparent 91%
+    );
+  }
+  #contact footer {
+    order: 2;
+    position: relative;
+    left: auto;
+    right: auto;
+    width: 100%;
+    padding: 24px 0 28px;
+    gap: 12px;
+  }
+  #contact footer nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+  }
+}
+@media (max-width: 380px) {
+  #contact footer nav {
+    font-size: 12px;
+  }
+}
+@media (max-width: 800px) {
+  #contact {
+    min-height: 100svh;
+  }
+  #contact footer {
+    margin-top: auto;
+  }
+  #bench {
+    flex-shrink: 0;
+  }
+  #contact {
+    padding-top: max(54px, calc((100svh - 88vw - 295px) * 0.46));
+  }
+}

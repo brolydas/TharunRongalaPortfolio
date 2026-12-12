@@ -146,8 +146,21 @@
         </div>
       </div>
     </section>
-    <section id="contact">
-      <h2>Contact</h2>
+    <section id="contact" aria-labelledby="contact-title">
+      <button
+        id="bench"
+        aria-label="Replay the knight walking to the bench"
+        type="button"
+      >
+        <img src="bench.jpg" alt="" width="560" height="701" />
+        <canvas
+          id="rest"
+          width="1120"
+          height="1402"
+          aria-hidden="true"
+        ></canvas>
+      </button>
+      <h2 id="contact-title">Contact</h2>
       <p>I’m looking for AI and machine learning engineering roles.</p>
       <a href="mailto:tharunr8533@gmail.com">tharunr8533@gmail.com</a
       ><button id="copy" class="glass">Copy email</button>
@@ -179,4 +192,5 @@
   <script src="choreography.js"></script>
   <script src="lenis.min.js"></script>
   <script src="scroll.js"></script>
+  <script src="bench.js"></script>
 </html>

@@ -26,9 +26,7 @@ gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
     last = -1,
     frame;
   const rows = [...document.querySelectorAll("#list a")];
-  const headings = [
-    ...document.querySelectorAll("#work h2,#game h2,#contact h2"),
-  ];
+  const headings = [...document.querySelectorAll("#work h2,#game h2")];
   const clamp = (x) => Math.min(1, Math.max(0, x));
   function mosaic(progress) {
     const stage = Math.round(progress * 55);
