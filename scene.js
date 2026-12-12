@@ -88,18 +88,6 @@ function paint() {
     ctx.lineTo(x + 3, y + 4);
     ctx.fill();
   }
-  ctx.strokeStyle = "#20313b";
-  ctx.lineWidth = 1.6;
-  for (let i = 0; i < 9; i++) {
-    const x = w * (0.69 + 0.24 * rand()),
-      y = h * (0.43 + 0.115 * rand()),
-      r = 3 + rand() * 8;
-    ctx.beginPath();
-    ctx.moveTo(x - r, y - r * 0.4);
-    ctx.quadraticCurveTo(x - 1, y - r * 0.45, x, y + 2);
-    ctx.quadraticCurveTo(x + 2, y - r * 0.6, x + r, y - r * 0.7);
-    ctx.stroke();
-  }
 }
 document.fonts.ready.then(paint);
 window.addEventListener("resize", paint);
@@ -126,7 +114,13 @@ function pose(n) {
 sheet.onload = () => pose(1);
 sheet.src = "knight.webp";
 hero.onpointermove = (e) => {
-  if (reduced.matches || e.pointerType !== "mouse" || running) return;
+  if (
+    reduced.matches ||
+    e.pointerType !== "mouse" ||
+    typeof running === "undefined" ||
+    running
+  )
+    return;
   const dx = e.clientX / innerWidth - 0.5;
   sprite.style.transform = dx < 0 ? "scaleX(-1)" : "";
   pose(Math.abs(dx) < 0.09 ? 0 : Math.abs(dx) < 0.32 ? 1 : 2);

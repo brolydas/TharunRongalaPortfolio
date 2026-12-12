@@ -13,10 +13,12 @@
           d="M4 2H44L48 7L43 19H36L42 31H31L25 16L34 15L36 10H24L16 31H6L14 10H1Z"
         /></svg
     ></a>
-    <nav>
-      <a href="#work">Work</a><a href="#about">About</a
+    <nav id="menu">
+      <a href="#about">About</a><a href="#disciplines">Disciplines</a
+      ><a href="#work">Work</a><a href="#game">Play</a
       ><a href="#contact">Contact</a>
     </nav>
+    <button id="hamb" class="glass" aria-expanded="false">Menu</button>
     <a class="glass" href="resume.pdf" download>Résumé ↓</a>
   </header>
   <main>
@@ -34,7 +36,7 @@
         <canvas width="356" height="520" id="sprite"></canvas>
       </button>
       <div class="bottom">
-        <a href="#work">Explore work ↓</a>
+        <a href="#about">Start the journey ↓</a>
         <div class="glass dock">
           <button id="prev" aria-label="Previous project">‹</button
           ><button id="play">Play through work</button
@@ -49,26 +51,13 @@
       </div>
       <audio preload="none" loop src="ambience.mp3"></audio>
     </section>
-    <section id="work">
-      <h2>Selected work</h2>
-      <button class="glass" id="mapToggle" aria-expanded="false">
-        Explore the 3D project map
-      </button>
-      <div id="map" hidden>
-        <canvas id="space"></canvas>
-        <div>
-          <h3></h3>
-          <p></p>
-          <a>Read case study</a>
-          <nav>
-            <button id="left">Previous</button><button id="right">Next</button>
-          </nav>
-        </div>
-      </div>
-      <div id="list"></div>
-    </section>
     <section id="about">
-      <h2>About me</h2>
+      <div>
+        <h2>About me</h2>
+        <button id="turn" aria-label="Rotate the knight">
+          <canvas width="345" height="510"></canvas></button
+        ><small>Tap the knight to turn it around.</small>
+      </div>
       <div>
         <p>
           I’m Tharun, an AI engineer based in India. I’m interested in what
@@ -83,16 +72,95 @@
         <a href="resume.pdf">Read my résumé</a>
       </div>
     </section>
-    <footer id="contact">
+
+    <section id="disciplines">
+      <h2>Disciplines</h2>
+      <div class="skills">
+        <a class="discipline" href="#case-study-research_agent"
+          ><h3>Agent systems</h3>
+          <p>
+            I split research into smaller tasks and give each agent a way to
+            check its sources before it writes an answer.
+          </p>
+          <span>Explore the research agent</span></a
+        >
+        <a class="discipline" href="#case-study-rag_system"
+          ><h3>Search & retrieval</h3>
+          <p>
+            I combine keyword matches with vector search so a query can find
+            both exact product codes and related ideas.
+          </p>
+          <span>Explore document retrieval</span></a
+        >
+        <a class="discipline" href="#case-study-ar_sudoku"
+          ><h3>Computer vision</h3>
+          <p>
+            I use OpenCV to straighten a tilted Sudoku grid, then a neural
+            network reads the digits before the solver fills the gaps.
+          </p>
+          <span>Explore the Sudoku solver</span></a
+        >
+        <a class="discipline" href="#case-study-llmops_pipeline"
+          ><h3>ML infrastructure</h3>
+          <p>
+            I track model output on streaming data and use changes in quality to
+            decide when to retrain.
+          </p>
+          <span>Explore model monitoring</span></a
+        >
+      </div>
+    </section>
+    <section id="work">
+      <h2>Selected work</h2>
+      <div id="list"></div>
+    </section>
+
+    <section id="game">
+      <h2>Interactive mode</h2>
+      <p>
+        Guide the knight across the ridge. Use the arrow keys or tap the
+        landscape to collect each project.
+      </p>
+      <div id="ridge" tabindex="0" role="group" aria-label="Knight trail">
+        <canvas id="vista"></canvas
+        ><canvas id="runner" width="345" height="510"></canvas>
+      </div>
+      <div class="controls">
+        <button id="west" aria-label="Move left">‹</button
+        ><button id="discover" aria-live="polite">Begin the trail</button
+        ><button id="east" aria-label="Move right">›</button
+        ><output>0 / 7 found</output>
+      </div>
+      <button class="glass" id="mapToggle" aria-expanded="false">
+        Explore the 3D project map
+      </button>
+      <div id="map" hidden>
+        <canvas id="space"></canvas>
+        <div>
+          <h3></h3>
+          <p></p>
+          <a>Read case study</a>
+          <nav>
+            <button id="left">Previous</button><button id="right">Next</button>
+          </nav>
+        </div>
+      </div>
+    </section>
+    <section id="contact">
+      <h2>Contact</h2>
       <p>I’m looking for AI and machine learning engineering roles.</p>
-      <a href="mailto:tharunr8533@gmail.com">tharunr8533@gmail.com</a>
-      <nav>
-        <a href="https://github.com/brolydas">GitHub</a
-        ><a href="https://huggingface.co/brolydas">Hugging Face</a
-        ><a href="https://www.linkedin.com/in/tharun-rongala">LinkedIn</a
-        ><a href="#home">Back to top</a>
-      </nav>
-    </footer>
+      <a href="mailto:tharunr8533@gmail.com">tharunr8533@gmail.com</a
+      ><button id="copy" class="glass">Copy email</button>
+      <footer>
+        <strong>© Tharun Rongala</strong>
+        <nav>
+          <a href="https://github.com/brolydas">GitHub</a
+          ><a href="https://huggingface.co/brolydas">Hugging Face</a
+          ><a href="https://www.linkedin.com/in/tharun-rongala">LinkedIn</a
+          ><a href="#home">Back to top</a>
+        </nav>
+      </footer>
+    </section>
   </main>
   <dialog>
     <div class="bar">
@@ -107,4 +175,8 @@
   <script src="scene.js"></script>
   <script src="script.js"></script>
   <script src="map.js"></script>
+  <script src="trail.js"></script>
+  <script src="choreography.js"></script>
+  <script src="lenis.min.js"></script>
+  <script src="scroll.js"></script>
 </html>

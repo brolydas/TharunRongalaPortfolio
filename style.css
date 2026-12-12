@@ -410,3 +410,423 @@ article b {
     left: 44%;
   }
 }
+#hamb {
+  display: none;
+}
+#about,
+#disciplines,
+#game,
+#contact {
+  padding: 7vw 5vw;
+}
+#about {
+  background: #101a21;
+  color: #eaf0f2;
+  align-items: center;
+}
+#about h2 {
+  margin-bottom: 2vw;
+}
+#turn {
+  display: block;
+  width: clamp(120px, 14vw, 245px);
+  margin: 1em 0;
+  position: relative;
+}
+#turn canvas {
+  width: 100%;
+  position: relative;
+}
+#turn:before {
+  content: "";
+  position: absolute;
+  inset: 14% -4% auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ff602a;
+}
+#about small {
+  display: block;
+  color: #b9cbd4;
+  margin-bottom: 24px;
+}
+#disciplines {
+  background: #c8d9e1;
+}
+#list a:before {
+  content: "";
+  position: absolute;
+  left: -2.6vw;
+  width: 10px;
+  height: 10px;
+  transform: rotate(45deg);
+  background: #ff602a;
+  opacity: 0;
+}
+#list a {
+  position: relative;
+}
+#list a:is(:hover, :focus-visible, .found):before {
+  opacity: 1;
+}
+#game {
+  background: #172833;
+  color: #edf5fa;
+}
+#ridge {
+  height: clamp(230px, 29vw, 460px);
+  position: relative;
+  overflow: hidden;
+  background: #dce6ec;
+  cursor: crosshair;
+  border-bottom: 2px solid #495d67;
+}
+#vista {
+  width: 100%;
+  height: 100%;
+}
+#runner {
+  width: min(10%, 110px);
+  position: absolute;
+  bottom: 21%;
+  left: 5%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0 36px;
+}
+.controls button,
+#copy,
+#mapToggle {
+  padding: 12px 18px;
+  border: 1px solid #ffffff55;
+  border-radius: 7px;
+  background: #ffffff10;
+}
+.controls output {
+  margin-left: auto;
+}
+#game #map {
+  padding: 2vw;
+}
+#contact {
+  background: #101a21;
+  color: white;
+  padding-bottom: 2vw;
+}
+#contact > a {
+  display: block;
+  font: normal 8vw/1 Display;
+  letter-spacing: -0.03em;
+  margin: 2vw 0 3vw;
+}
+footer {
+  padding: 30px 0;
+  margin-top: 8vw;
+  border-top: 1px solid #ffffff55;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: space-between;
+}
+@media (max-width: 900px) {
+  #hamb {
+    display: block;
+    margin-left: auto;
+    margin-right: 12px;
+  }
+  #menu {
+    display: none;
+  }
+  #menu.open {
+    display: grid;
+    left: 0;
+    transform: none;
+    top: 55px;
+    background: #edf5fa;
+    width: 100%;
+    padding: 24px;
+    font-size: 18px;
+    gap: 20px;
+    box-shadow: 0 10px 25px #10202a33;
+  }
+  .skills {
+    width: 100%;
+  }
+  .controls {
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .controls button {
+    padding: 12px;
+  }
+  .controls output {
+    font-size: 12px;
+  }
+  #list a:before {
+    left: -3.5vw;
+    width: 7px;
+    height: 7px;
+  }
+  #disciplines,
+  #game,
+  #contact,
+  #about {
+    padding-block: 52px;
+  }
+  #runner {
+    width: 14%;
+  }
+}
+#flock {
+  position: absolute;
+  pointer-events: none;
+  top: 40%;
+  right: 4%;
+  width: 28%;
+  height: 15%;
+}
+.shard {
+  position: absolute;
+  bottom: 23%;
+  width: 5px;
+  height: 7px;
+  background: #ff602a;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #sprite {
+    transform-origin: center bottom;
+    animation: breath 4s ease-in-out infinite;
+  }
+  @keyframes breath {
+    50% {
+      scale: 1 1.016;
+    }
+  }
+  #turn canvas {
+    transition: rotate 0.5s;
+  }
+  #turn:hover canvas {
+    rotate: 4deg;
+  }
+  #list h3 {
+    transition: transform 0.48s cubic-bezier(0.2, 0.75, 0.2, 1);
+  }
+  #list a:is(:hover, :focus-visible) h3 {
+    transform: translateX(2vw);
+  }
+  #list a:after,
+  header nav a:after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: #ff602a;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.15, 1);
+  }
+  header nav a {
+    position: relative;
+  }
+  #list a:is(:hover, :focus-visible):after,
+  header nav a:hover:after {
+    transform: scaleX(1);
+  }
+  dialog[open],
+  #menu.open {
+    animation: uncover 0.4s cubic-bezier(0.2, 0.7, 0.15, 1);
+  }
+  @keyframes uncover {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+html.lenis {
+  scroll-behavior: auto !important;
+}
+html.lenis-stopped {
+  overflow: clip;
+}
+#about,
+#disciplines,
+#work,
+#game,
+#contact {
+  position: relative;
+}
+#work {
+  background: #eaf0f2;
+  overflow: clip;
+}
+#about {
+  border: 0;
+}
+#pixels {
+  position: absolute;
+  bottom: calc(100% - 1px);
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+}
+#game {
+  overflow: clip;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #list a {
+    background: #eaf0f2;
+    transform-origin: 50% 50%;
+  }
+  #ridge {
+    transform-origin: center;
+  }
+  #home {
+    will-change: transform;
+  }
+}
+main {
+  overflow-x: clip;
+}
+#disciplines {
+  display: grid;
+  grid-template-columns: 36% 60%;
+  gap: 4%;
+  align-items: start;
+  background: #bcd0db;
+}
+#disciplines h2 {
+  font-size: 7.3vw;
+  position: sticky;
+  top: 11svh;
+}
+#disciplines .skills {
+  width: 100%;
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+.discipline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  background: #142531;
+  color: #eef6fa;
+  min-height: clamp(340px, 30vw, 530px);
+  padding: 22px 3vw 3vw;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow:
+    0 -1px 0 #14253130,
+    0 -10px 30px #10192212;
+  isolation: isolate;
+}
+.discipline:nth-child(2) {
+  background: #edf4f7;
+  color: #142531;
+}
+.discipline:nth-child(3) {
+  background: #ff6736;
+  color: #11191e;
+}
+.discipline:nth-child(4) {
+  background: #203946;
+}
+.discipline:hover {
+  opacity: 1;
+}
+.discipline h3 {
+  font-size: clamp(32px, 4.3vw, 98px);
+}
+.discipline p {
+  font-size: clamp(16px, 1.3vw, 25px);
+  width: 64%;
+  margin: 2em 0;
+}
+.discipline span {
+  margin-top: auto;
+  border-bottom: 1px solid;
+  padding-bottom: 4px;
+}
+.discipline svg {
+  position: absolute;
+  right: -7%;
+  bottom: 0;
+  width: 43%;
+  z-index: -1;
+  transition: rotate 0.6s ease;
+}
+.discipline:hover svg {
+  rotate: 12deg;
+}
+.discipline:focus-visible {
+  z-index: 6;
+  outline: 4px solid #0779c9;
+}
+@media (max-width: 900px) {
+  #disciplines {
+    display: block;
+  }
+  #disciplines h2 {
+    font-size: 14vw;
+    position: static;
+  }
+  .discipline {
+    padding: 16px 20px 26px;
+    min-height: 320px;
+  }
+  .discipline h3 {
+    font-size: clamp(26px, 7vw, 44px);
+  }
+  .discipline p {
+    width: 82%;
+    font-size: 15px;
+    margin: 1.6em 0 4em;
+  }
+  .discipline svg {
+    width: 37%;
+    bottom: -8%;
+    right: -11%;
+  }
+  .discipline span {
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 650px) {
+  #disciplines .skills {
+    gap: 12svh;
+    padding-bottom: 14svh;
+  }
+  .discipline {
+    position: sticky;
+    top: calc(8svh + var(--i) * clamp(82px, 7vw, 140px));
+  }
+  @media (max-width: 900px) {
+    .discipline {
+      top: calc(6svh + var(--i) * 64px);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .discipline svg {
+    transition: none;
+  }
+}
+.skills .discipline {
+  position: relative;
+  top: auto;
+  align-self: start;
+}
