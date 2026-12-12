@@ -190,9 +190,15 @@ function knightRig(c) {
       look = 0,
       brake = 0,
       back = false,
+      headOnly = false,
     } = {},
   ) {
     c.save();
+    if (headOnly) {
+      front(sleep, 0.012 * Math.sin(t * 1.8));
+      c.restore();
+      return;
+    }
     c.lineJoin = "round";
     c.lineCap = "round";
     leg(-1, phase, walk, sit, t);

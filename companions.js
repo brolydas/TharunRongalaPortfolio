@@ -75,7 +75,7 @@
     "",
     "Each entry opens a case study. The diamonds mark projects you’ve visited on the trail.",
     "Step on all seven markers. Use the arrows, or tap anywhere on the path.",
-    "We can rest here. Tap the bench to watch the knight return.",
+    "The others brought gifts while the knight slept. Tap the bench to watch again.",
   ];
   const cards = document.querySelectorAll(".discipline");
   cards.forEach((card, i) => {

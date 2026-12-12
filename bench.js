@@ -4,8 +4,8 @@
     canvas = stage.querySelector("canvas"),
     c = canvas.getContext("2d");
   const floor = 745,
-    seat = 685,
-    center = 1040,
+    seat = 686,
+    center = 1041,
     tau = 2 * Math.PI;
 
   const unit = (n) => Math.max(0, Math.min(1, n));
@@ -20,19 +20,20 @@
     c.ellipse(x, y, w, h, 0, 0, tau);
     c.fill();
   }
+  const story = sleepingStory(c, paint);
   function actor(time) {
     // Quick approach, braking stance, short hold and a seated landing.
     const t = Math.max(0, time - 0.18);
     const u = unit(t / 1.12);
     const d = u < 0.84 ? u / 0.92 : 1 - (1 - u) ** 2 / 0.2944;
-    const x = center - 396 * (1 - d);
-    const phase = d * 6 * Math.PI,
+    const x = center - 299 * (1 - d);
+    const phase = d * 8 * Math.PI,
       walk = 1 - ease((u - 0.82) / 0.18);
     const sit = ease((t - 1.5) / 0.25),
-      sleep = ease((t - 2.08) / 0.57);
+      sleep = ease((t - 1.81) / 0.41);
     const brake = Math.sin(unit((t - 0.96) / 0.31) * Math.PI);
     const y =
-      floor - 56 + (seat - floor + 56) * sit - 14 * Math.sin(sit * Math.PI);
+      floor - 32 + (seat - floor + 32) * sit - 14 * Math.sin(sit * Math.PI);
     c.save();
     c.globalAlpha = ease(t / 0.17);
     for (let i = 0; i < 6; i++) {
@@ -40,7 +41,7 @@
       if (age > 0 && age < 1)
         for (let j = 0; j < 5; j++) {
           oval(
-            628 + i * 66 - age * (25 + j * 8),
+            742 + i * 50 - age * (25 + j * 8),
             floor - 3 - Math.sin(age * Math.PI) * (4 + j * 3),
             4 + age * 12,
             3 + age * 6,
@@ -51,7 +52,16 @@
     oval(x, floor, 35 - 14 * sit, 5, "#070c20bb");
     c.save();
     c.translate(x, y);
-    paint(t, { phase, walk, sit, sleep, side: t < 1.09, brake });
+    c.scale(0.567, 0.567);
+    paint(t, {
+      phase,
+      walk,
+      sit,
+      sleep,
+      look: sleep * 0.42,
+      side: t < 1.09,
+      brake,
+    });
     c.restore();
     const ring = unit((t - 1.71) / 0.62);
     if (ring > 0 && ring < 1) {
@@ -117,7 +127,8 @@
     c.lineJoin = "round";
     c.lineCap = "round";
     cavern(t);
-    actor(t);
+    if (t < 2.4) actor(t);
+    else story(t);
     for (let i = 0; i < 38; i++) {
       const f = t * (0.23 + (i % 6) * 0.035) + i;
       const x = 437 + ((i * 233) % 1090) + Math.cos(f) * 23;
@@ -131,61 +142,103 @@
       );
     }
   }
-  let raf = 0,
-    started = null,
-    last = -100,
-    active = false,
-    scrollFrame = 0;
+  const control = document.querySelector("#storyPlay"),
+    replay = document.querySelector("#storyReplay"),
+    timeline = document.querySelector("#storyTime"),
+    clock = document.querySelector("#storyClock");
+  const duration = Number(timeline.max);
+  let time = reduced.matches ? duration : 0,
+    playing = !reduced.matches,
+    visible = false,
+    frame = 0,
+    base = null,
+    last = -1;
+  function controls() {
+    const stopped = !playing || time >= duration;
+    control.classList.toggle("still", stopped);
+    control.setAttribute(
+      "aria-label",
+      time >= duration
+        ? "Replay animation"
+        : playing
+          ? "Pause animation"
+          : "Play animation",
+    );
+  }
+  function paintFrame() {
+    draw(time);
+    const n = Math.min(time, duration);
+    timeline.value = n;
+    timeline.style.setProperty("--elapsed", (n / duration) * 100 + "%");
+    const label = "0:" + String(Math.floor(n)).padStart(2, "0") + " / 0:33";
+    if (label !== clock.textContent) clock.textContent = label;
+  }
   function tick(now) {
-    if (started === null) started = now;
-    if (now - last >= (now - started < 4300 ? 16 : 40)) {
-      draw((now - started) / 1000);
+    if (base === null) base = now - time * 1000;
+    if (now - last >= (time < duration ? 1000 / 45 : 1000 / 18)) {
+      const finished = time >= duration;
+      time = (now - base) / 1000;
+      if (!finished && time >= duration) {
+        if (reduced.matches) playing = false;
+        controls();
+      }
+      paintFrame();
       last = now;
     }
-    raf = requestAnimationFrame(tick);
+    if (playing && visible) frame = requestAnimationFrame(tick);
   }
-  function stop() {
-    cancelAnimationFrame(raf);
-    raf = 0;
-    started = null;
-    last = -100;
+  function update() {
+    cancelAnimationFrame(frame);
+    base = null;
+    last = -1;
+    controls();
+    paintFrame();
+    if (visible && playing) frame = requestAnimationFrame(tick);
   }
-  function play() {
-    stop();
-    if (reduced.matches) {
-      draw(6);
-      return;
-    }
-    draw(0);
-    raf = requestAnimationFrame(tick);
+  function restart() {
+    time = 0;
+    playing = true;
+    update();
   }
-  function watch() {
-    scrollFrame = 0;
-    const box = stage.getBoundingClientRect();
-    const base = box.top + (box.height * floor) / 1024;
-    const visible = base < innerHeight * 0.98 && base > 0 && !document.hidden;
-    if (!active && visible) {
-      active = true;
-      play();
-    } else if (
-      active &&
-      (base > innerHeight + 40 || base < 0 || document.hidden)
-    ) {
-      active = false;
-      stop();
-      c.clearRect(0, 0, 1536, 1024);
-    }
-  }
-  function queue() {
-    if (!scrollFrame) scrollFrame = requestAnimationFrame(watch);
-  }
-  stage.addEventListener("click", play);
-  window.addEventListener("scroll", queue, { passive: true });
-  window.addEventListener("resize", queue);
-  document.addEventListener("visibilitychange", queue);
+  control.onclick = () => {
+    if (time >= duration) return restart();
+    playing = !playing;
+    update();
+  };
+  replay.onclick = stage.onclick = restart;
+  let resume = false;
+  timeline.onpointerdown = () => {
+    resume = playing && time < duration;
+    playing = false;
+    update();
+  };
+  timeline.oninput = () => {
+    time = Number(timeline.value);
+    playing = false;
+    update();
+  };
+  timeline.onpointercancel = timeline.onchange = () => {
+    playing = resume;
+    resume = false;
+    update();
+  };
   reduced.addEventListener("change", () => {
-    if (active) play();
+    time = reduced.matches ? duration : 0;
+    playing = !reduced.matches;
+    update();
   });
-  document.fonts.ready.then(queue);
-  queue();
+  function watch() {
+    const box = stage.getBoundingClientRect(),
+      y = box.top + (box.height * floor) / 1024;
+    const on = !document.hidden && y < innerHeight * 0.99 && y > 0;
+    if (on !== visible) {
+      visible = on;
+      update();
+    }
+  }
+  document.addEventListener("visibilitychange", watch);
+  window.addEventListener("scroll", watch, { passive: true });
+  window.addEventListener("resize", watch);
+  document.fonts.ready.then(watch);
+  update();
 })();

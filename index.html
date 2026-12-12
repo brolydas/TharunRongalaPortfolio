@@ -143,11 +143,7 @@
       </div>
     </section>
     <section id="contact" aria-labelledby="contact-title">
-      <button
-        id="bench"
-        aria-label="Replay the knight walking to the bench"
-        type="button"
-      >
+      <button id="bench" aria-label="Replay A Sleeping Knight" type="button">
         <img
           src="cavern.webp"
           decoding="async"
@@ -166,6 +162,35 @@
       <p>I’m looking for AI and machine learning engineering roles.</p>
       <a href="mailto:tharunr8533@gmail.com">tharunr8533@gmail.com</a
       ><button id="copy" class="glass">Copy email</button>
+      <div
+        class="storybar"
+        aria-label="A Sleeping Knight animation"
+        role="group"
+      >
+        <button id="storyPlay" aria-label="Pause animation"></button>
+        <input
+          id="storyTime"
+          aria-label="Animation position"
+          type="range"
+          min="0"
+          max="33"
+          step="0.05"
+          value="0"
+        />
+        <span id="storyClock">0:00 / 0:33</span>
+        <button id="storyReplay" aria-label="Replay animation">
+          <svg
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+          >
+            <path d="M4 11a8 8 0 1 1 2 7M4 4v7h7" />
+          </svg>
+        </button>
+      </div>
       <footer>
         <strong>© Tharun Rongala</strong>
         <nav>
@@ -195,6 +220,7 @@
   <script src="choreography.js"></script>
   <script src="lenis.min.js"></script>
   <script src="scroll.js"></script>
+  <script src="visitors.js"></script>
   <script src="bench.js"></script>
   <script src="companions.js"></script>
 </html>
