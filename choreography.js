@@ -1,51 +1,4 @@
 (() => {
-  const sky = document.createElement("canvas");
-  sky.id = "flock";
-  sky.setAttribute("aria-hidden", "true");
-  land.after(sky);
-  const ink = sky.getContext("2d");
-  let frame,
-    visible = false,
-    last = 0;
-  function flight(t) {
-    const w = sky.width,
-      h = sky.height;
-    ink.clearRect(0, 0, w, h);
-
-    for (let i = 0; i < 42; i++) {
-      const x = w * (0.51 + 0.48 * Math.sin(i * 22 + t * 0.000058)),
-        y = h * (0.52 + 0.45 * Math.sin(i * 19 + t * 0.00012));
-      ink.fillStyle =
-        "rgba(255,233,172," + (0.52 + 0.35 * Math.sin(i + t * 0.002)) + ")";
-      ink.beginPath();
-      ink.arc(x, y, 1 + (i % 3), 0, Math.PI * 2);
-      ink.fill();
-    }
-  }
-  function tick(t) {
-    if (t - last > 33) {
-      flight(t);
-      last = t;
-    }
-    frame = requestAnimationFrame(tick);
-  }
-  function update() {
-    cancelAnimationFrame(frame);
-    flight(0);
-    if (visible && !reduced.matches && !document.hidden)
-      frame = requestAnimationFrame(tick);
-  }
-  new ResizeObserver(() => {
-    sky.width = sky.clientWidth * 2;
-    sky.height = sky.clientHeight * 2;
-    flight(0);
-  }).observe(sky);
-  new IntersectionObserver(([e]) => {
-    visible = e.isIntersecting;
-    update();
-  }).observe(hero);
-  document.addEventListener("visibilitychange", update);
-  reduced.addEventListener("change", update);
   gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
     gsap.from(".dock", {
       y: 70,
@@ -73,19 +26,7 @@
     document
       .querySelectorAll("main section h2,#contact>a")
       .forEach((n) => observer.observe(n));
-    function depth() {
-      const p = Math.min(1, Math.max(0, window.scrollY / hero.clientHeight));
-      title.style.translate = "0 " + p * 35 + "px";
-      $(".intro").style.translate = title.style.translate;
-    }
-    window.addEventListener("scroll", depth, { passive: true });
-    depth();
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", depth);
-      title.style.translate = "";
-      $(".intro").style.translate = "";
-    };
+    return () => observer.disconnect();
   });
   runner.addEventListener("arrival", () => {
     if (reduced.matches) return;

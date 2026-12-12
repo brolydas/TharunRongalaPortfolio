@@ -10,17 +10,11 @@ toggle.onclick = () => {
     : "Close project map";
   if (ready || mapPanel.hidden) return;
   ready = true;
-  const lib = document.createElement("script");
-  lib.src = "three.min.js";
-  lib.onload = () => {
-    try {
-      startMap();
-    } catch {
-      fallback();
-    }
-  };
-  lib.onerror = fallback;
-  document.head.append(lib);
+  try {
+    startMap();
+  } catch {
+    fallback();
+  }
 };
 function fallback() {
   mapPanel.hidden = true;

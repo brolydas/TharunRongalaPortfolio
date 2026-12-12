@@ -67,7 +67,7 @@
  </svg>`;
   }
   const lines = [
-    "Follow the moonlit bridge. Tap the knight to cycle through projects.",
+    "Drag the landscape to look around. Use + and − to zoom, or tap the rider to switch projects.",
     "I keep Tharun’s notes. Tap the knight to see the other side of its mask.",
     "",
     "",

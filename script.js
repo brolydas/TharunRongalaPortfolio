@@ -19,8 +19,7 @@ const summaries = [
 const $ = (s) => document.querySelector(s),
   modal = $("dialog"),
   play = $("#play");
-let current = -1,
-  running = false;
+let current = -1;
 $("#list").innerHTML = projects
   .map(
     (p, i) =>
@@ -73,42 +72,16 @@ function step(d) {
 $("#back").onclick = () => step(-1);
 $("#forward").onclick = () => step(1);
 function move(dir) {
-  if (running) return;
   current = current < 0 ? (dir > 0 ? 0 : 6) : (current + dir + 7) % 7;
   play.textContent = names[current];
-  if (reduced.matches) return;
-  running = true;
-
-  const motion = { progress: 0 };
-  const stride = Math.min(innerWidth * 0.105, sprite.clientHeight * 0.38);
-  gsap.to(motion, {
-    progress: 1,
-    duration: 0.79,
-    ease: "none",
-    onUpdate() {
-      const progress = motion.progress,
-        back = progress > 0.5;
-      const offset = Math.sin(progress * Math.PI);
-      $("#knight").style.translate = dir * stride * offset + "px";
-      heroState = {
-        side: true,
-        left: back ? dir === 1 : dir === -1,
-        walk: Math.abs(Math.cos(progress * Math.PI)),
-        phase: (back ? 4 - 2 * offset : 2 * offset) * Math.PI,
-      };
-    },
-    onComplete() {
-      heroState = null;
-      running = false;
-      $("#knight").style.translate = "";
-    },
-  });
+  steerProject(dir);
 }
 $("#knight").onclick = $("#next").onclick = () => move(1);
 $("#prev").onclick = () => move(-1);
 play.onclick = () =>
   (location.hash = "case-study-" + projects[Math.max(current, 0)].id);
 document.addEventListener("keydown", (e) => {
+  if (e.target.matches("input,select,textarea")) return;
   if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
   const dir = e.key === "ArrowRight" ? 1 : -1;
   if (modal.open) step(dir);
